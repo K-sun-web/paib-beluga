@@ -1,3 +1,13 @@
+---
+title: 闭馆后的白鲸 · AI 林小满
+emoji: 🐋
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # 物理事故调查局 · 闭馆后的白鲸（AI 林小满版）
 
 在原有单文件网页游戏的基础上，把第五阶段"结案陈述"里的 NPC **林小满** 接入了 DeepSeek：她不再是关键词匹配的固定回复，而是会真实倾听、追问、复述、转述的 AI 角色。
@@ -56,6 +66,13 @@ paib-beluga/
 - 设置环境变量 `DEEPSEEK_API_KEY=...`，平台会自动注入 `PORT`，服务已监听 `0.0.0.0`。
 - 直接用仓库里的 `Dockerfile` 构建镜像：`docker build -t paib-beluga . && docker run -p 8000:8000 -e DEEPSEEK_API_KEY=... paib-beluga`
 - VPS 上建议前面挂 Nginx/Caddy 做 HTTPS，并设 `TRUST_PROXY=1`。
+
+### 方式三：Hugging Face Spaces（免费、无需绑卡）
+
+1. 在 https://huggingface.co/new-space 新建 Space，SDK 选 **Docker**、模板选 Blank、硬件选免费的 CPU basic。
+2. 把本仓库推送到该 Space 的 git 地址（`https://huggingface.co/spaces/<用户名>/<Space名>`）。
+3. 在 Space 的 **Settings → Variables and secrets** 里添加 secret：`DEEPSEEK_API_KEY=...`；变量 `TRUST_PROXY=1`、`RATE_LIMIT_PER_MIN=30`。
+4. Space 自动构建完成后，访问 `https://<用户名>-<Space名>.hf.space`。端口由 `README.md` 顶部的 `app_port: 8000` 指定。
 
 ### 公网防护
 
