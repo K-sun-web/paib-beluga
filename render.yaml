@@ -11,3 +11,5 @@ services:
         value: deepseek-chat
       - key: TRUST_PROXY
         value: "1"
+      - key: RATE_LIMIT_PER_MIN
+        value: "30"

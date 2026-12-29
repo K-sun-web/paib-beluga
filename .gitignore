@@ -1,3 +1,31 @@
+# 环境变量与密钥
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# 依赖
 node_modules/
+venv/
+.venv/
+
+# 本地数据与上传
+*.sqlite
+*.sqlite3
+*.db
+uploads/
+tmp/
+*.tmp
+
+# 日志
 *.log
+logs/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -45,7 +45,7 @@ const rateBuckets = new Map();
 function clientIp(req) {
   if (TRUST_PROXY) {
     const xff = req.headers['x-forwarded-for'];
-    if (typeof xff === 'string' && xff.trim()) return xff.split(',')[0].trim();
+    if (typeof xff === 'string' && xff.trim()) return xff.split(',').pop().trim();
   }
   return req.socket.remoteAddress || 'unknown';
 }
